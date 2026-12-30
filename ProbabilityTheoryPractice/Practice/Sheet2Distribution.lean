@@ -25,7 +25,7 @@ theorem tendstoInDistribution_iff_integral (hX : ∀ n, AEMeasurable (X n) P)
       · exact (hX n)
       exact f.continuous.aestronglyMeasurable
   constructor
-  · intro h f 
+  · intro h f
     have h' := (ProbabilityMeasure.tendsto_iff_forall_integral_rclike_tendsto ℝ).mp h.tendsto f
     simp only [Measure.coe_toProbabilityMeasure, hmap] at h'
     simp only [integral_map hZ f.continuous.aestronglyMeasurable] at h'
@@ -36,7 +36,7 @@ theorem tendstoInDistribution_iff_integral (hX : ∀ n, AEMeasurable (X n) P)
       exact hX i
     · exact hZ
     · refine (ProbabilityMeasure.tendsto_iff_forall_integral_rclike_tendsto ℝ).mpr ?_
-      intro f 
+      intro f
       simp only [Measure.coe_toProbabilityMeasure, hmap]
       simp only [integral_map hZ f.continuous.aestronglyMeasurable]
       exact h f
@@ -57,7 +57,6 @@ theorem tendstoInDistribution_comp {g : ℝ → ℝ} (hg : Continuous g)
     · exact (hg.aemeasurable.map_map_of_aemeasurable (h.forall_aemeasurable n)).symm
     · exact (hg.aemeasurable.map_map_of_aemeasurable (h.aemeasurable_limit)).symm
 
-
 theorem tendstoInDistribution_affine (a b : ℝ)
     (h : TendstoInDistribution X atTop Z (fun _ ↦ P) P') :
     TendstoInDistribution (fun n ω ↦ a * X n ω + b) atTop (fun ω ↦ a * Z ω + b)
@@ -71,7 +70,7 @@ theorem law_unique_of_tendstoInDistribution {W : Ω'' → ℝ}
   have h := tendsto_nhds_unique h₁.tendsto h₂.tendsto
   exact (Measure.toProbabilityMeasure_inj _ _).mp h
 
-theorem tendstoInMeasure_of_ae {W : Ω → ℝ} (hX : ∀ n, AEMeasurable (X n) P)
+theorem my_tendstoInMeasure_of_ae {W : Ω → ℝ} (hX : ∀ n, AEMeasurable (X n) P)
     (h : ∀ᵐ ω ∂P, Tendsto (fun n ↦ X n ω) atTop (𝓝 (W ω))) :
     TendstoInMeasure P X atTop W := by
   refine tendstoInMeasure_of_tendsto_ae_of_measurable_edist ?_ h
@@ -82,7 +81,7 @@ theorem tendstoInMeasure_of_ae {W : Ω → ℝ} (hX : ∀ n, AEMeasurable (X n) 
 theorem slutsky_mul {c : ℝ} (hXZ : TendstoInDistribution X atTop Z (fun _ ↦ P) P')
     (hY : TendstoInMeasure P Y atTop (fun _ ↦ c)) (hYm : ∀ n, AEMeasurable (Y n) P) :
     TendstoInDistribution (fun n ω ↦ X n ω * Y n ω) atTop (fun ω ↦ Z ω * c)
-      (fun _ ↦ P) P' := 
+      (fun _ ↦ P) P' :=
   hXZ.continuous_comp_prodMk_of_tendstoInMeasure_const (g := fun (x, y) => (x * y ))
   (by fun_prop)  hY hYm
 
@@ -99,7 +98,7 @@ theorem tendstoInMeasure_inv {c : ℝ} (hc : c ≠ 0)
     push Not at hω
     push Not
     exact h'' hω
-  exact tendsto_of_tendsto_of_tendsto_of_le_of_le (tendsto_const_nhds) 
+  exact tendsto_of_tendsto_of_tendsto_of_le_of_le (tendsto_const_nhds)
     (hY σ hσ) (zero_le) (fun i => measure_mono (hs i))
 
 theorem slutsky_div {c : ℝ} (hc : c ≠ 0)
@@ -120,8 +119,8 @@ theorem tendstoInMeasure_of_tendstoInDistribution_const {c : ℝ}
     · exact continuous_const
     fun_prop
   have hlimsup := ProbabilityMeasure.limsup_measure_closed_le_of_tendsto h.tendsto hclosed
-  simp only [Measure.toProbabilityMeasure_map, ProbabilityMeasure.toMeasure_map, 
-  Measure.coe_toProbabilityMeasure, Measure.map_const, measure_univ, one_smul, 
+  simp only [Measure.toProbabilityMeasure_map, ProbabilityMeasure.toMeasure_map,
+  Measure.coe_toProbabilityMeasure, Measure.map_const, measure_univ, one_smul,
   Measure.dirac_apply] at hlimsup
   have h' : limsup (fun i ↦ (Measure.map (X i) P) {x | ε ≤ edist x c}) atTop ≤ 0 := by
     refine hlimsup.trans ?_

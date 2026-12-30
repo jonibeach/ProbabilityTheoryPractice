@@ -3,3 +3,4 @@ import ProbabilityTheoryPractice.Practice.Sheet1Laws
 import ProbabilityTheoryPractice.Practice.Sheet2Distribution
 import ProbabilityTheoryPractice.Practice.Sheet3CharFun
 import ProbabilityTheoryPractice.Practice.Sheet4Consistency
+import ProbabilityTheoryPractice.Practice.Sheet5CLT
