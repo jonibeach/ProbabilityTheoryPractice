@@ -4,3 +4,4 @@ import ProbabilityTheoryPractice.Practice.Sheet2Distribution
 import ProbabilityTheoryPractice.Practice.Sheet3CharFun
 import ProbabilityTheoryPractice.Practice.Sheet4Consistency
 import ProbabilityTheoryPractice.Practice.Sheet5CLT
+import ProbabilityTheoryPractice.Practice.Sheet6Coverage
