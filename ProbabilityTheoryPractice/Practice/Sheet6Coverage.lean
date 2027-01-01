@@ -154,7 +154,7 @@ theorem tendsto_measureReal_sampleStd_eq_zero [IsProbabilityMeasure P] [IsProbab
 
 theorem tendsto_coverage [IsProbabilityMeasure P] [IsProbabilityMeasure μ]
     (hX : ∀ i, HasLaw (X i) μ P) (hXi : iIndepFun X P) (hL2 : MemLp id 2 μ)
-    (hv : Var[id; μ] ≠ 0) {α z : ℝ} (hz0 : 0 < z)
+    (hv : Var[id; μ] ≠ 0) {α z : ℝ}
     (hz : (gaussianReal 0 1).real (Set.Icc (-z) z) = 1 - α) :
     Tendsto (fun n : ℕ ↦ P.real {ω | ∫ x, x ∂μ ∈
       Set.Icc (sampleMean X n ω - z * sampleStd X n ω / √n)
